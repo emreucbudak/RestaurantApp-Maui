@@ -10,4 +10,8 @@ public partial class WaiterAuth : ContentPage
     {
         await Shell.Current.GoToAsync("///WaiterPanel");
     }
+    private async void OnBackButtonClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("///MainPage");
+    }
 }

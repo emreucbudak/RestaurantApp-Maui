@@ -9,4 +9,8 @@ public partial class BossAuth : ContentPage
 	{
 		await Shell.Current.GoToAsync("///BossPanel");
 	}
+	private async void OnBackButtonClicked(object sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync("///MainPage");
+	}
 }

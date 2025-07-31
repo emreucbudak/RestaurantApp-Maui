@@ -6,4 +6,8 @@ public partial class WaiterPanel : ContentPage
 	{
 		InitializeComponent();
 	}
+	private async void OnButtonClickedForMenu(object sender, EventArgs e)
+	{
+		await Shell.Current.GoToAsync("///Menu");
+	}
 }

@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RestaurantApp.Pages.WaiterAuth"
              Title=""
-             BackgroundColor="RoyalBlue">
+             BackgroundColor="Bisque">
 
     <ScrollView>
         <Grid Padding="20"
@@ -16,6 +16,8 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <!-- Yeni buton için ek satır -->
             </Grid.RowDefinitions>
 
             <!-- Logo -->
@@ -40,7 +42,8 @@
                        BackgroundColor="Transparent"
                        Margin="10,0"
                        FontSize="16"
-                       HeightRequest="50"  />
+                       HeightRequest="50"
+                       TextColor="Black" />
             </Border>
 
             <!-- Şifre Entry -->
@@ -58,10 +61,11 @@
                        Margin="10,0"
                        Visual="None"
                        FontSize="16"
-                       HeightRequest="50" />
+                       HeightRequest="50"
+                       TextColor="Black" />
             </Border>
 
-            <!-- Giriş Butonu -->
+            <!-- Giriş Yap Butonu -->
             <Border Grid.Row="3"
                     StrokeShape="RoundRectangle 15"
                     BackgroundColor="#90EE90"
@@ -74,7 +78,25 @@
                         BackgroundColor="Transparent"
                         FontSize="16"
                         HeightRequest="50"
-                        TextColor="Black" Clicked="OnWaiterAuthClicked"  />
+                        TextColor="Black"
+                        Clicked="OnWaiterAuthClicked" />
+            </Border>
+
+            <!-- Çıkış Yap Butonu -->
+            <Border Grid.Row="4"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#FF7F7F"
+                    StrokeThickness="0"
+                    WidthRequest="400"
+                    HeightRequest="50"
+                    Margin="0,10"
+                    HorizontalOptions="Center">
+                <Button Text="Geri Dön"
+                        BackgroundColor="Transparent"
+                        FontSize="16"
+                        HeightRequest="50"
+                        TextColor="Black"
+                         Clicked="OnBackButtonClicked"/>
             </Border>
 
         </Grid>

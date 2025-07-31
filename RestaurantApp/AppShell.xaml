@@ -5,29 +5,32 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:RestaurantApp"
     xmlns:pages="clr-namespace:RestaurantApp.Pages;assembly=RestaurantApp"
-    Title="RestaurantApp">
+    Title="Restaurant Yönetim"
+    FlyoutBehavior="Disabled"
+    BackgroundColor="Bisque">
 
     <ShellContent
-        Title=""
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
     <ShellContent
-        Title=""
         ContentTemplate="{DataTemplate pages:WaiterAuth}"
         Route="WaiterAuth" />
 
     <ShellContent
-        Title=""
         ContentTemplate="{DataTemplate pages:BossAuth}"
         Route="BossAuth" />
 
     <ShellContent
-        Title=""
         ContentTemplate="{DataTemplate pages:BossPanel}"
         Route="BossPanel" />
-    <ShellContent Title=""
-                  ContentTemplate="{DataTemplate pages:WaiterPanel}"
-                  Route="WaiterPanel"/>
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:WaiterPanel}"
+        Route="WaiterPanel" />
+    <ShellContent ContentTemplate="{DataTemplate pages:WaiterDashboard}"
+                  Route="WaiterDashboard"/>
+    <ShellContent ContentTemplate="{DataTemplate pages:Menu}"
+                  Route="Menu"/>
 
 </Shell>

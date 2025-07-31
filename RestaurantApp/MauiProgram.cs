@@ -13,6 +13,8 @@ namespace RestaurantApp
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                    fonts.AddFont("GoogleSansCode-Italic-VariableFont_wght.ttf", "GoogleSansCodeItalic");
+                    fonts.AddFont("Montserrat-VariableFont_wght", "Montserrat");
                 });
 
 #if DEBUG

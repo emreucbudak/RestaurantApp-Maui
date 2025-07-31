@@ -1,7 +1,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RestaurantApp.Pages.WaiterPanel"
-             BackgroundColor="CadetBlue">
+             BackgroundColor="Bisque">
 
     <Grid>
         <!-- Define rows and columns for centering -->
@@ -52,7 +52,7 @@
                     <Button Text="Menü"
                             BackgroundColor="Transparent"
                             TextColor="Black"
-                            FontSize="16" />
+                            FontSize="16" Clicked="OnButtonClickedForMenu" />
                 </Border>
 
                 <!-- Siparişler Butonu -->
