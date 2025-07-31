@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="RestaurantApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:RestaurantApp"
+    xmlns:pages="clr-namespace:RestaurantApp.Pages;assembly=RestaurantApp"
+    Title="RestaurantApp">
+
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate pages:WaiterAuth}"
+        Route="WaiterAuth" />
+
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate pages:BossAuth}"
+        Route="BossAuth" />
+
+    <ShellContent
+        Title=""
+        ContentTemplate="{DataTemplate pages:BossPanel}"
+        Route="BossPanel" />
+    <ShellContent Title=""
+                  ContentTemplate="{DataTemplate pages:WaiterPanel}"
+                  Route="WaiterPanel"/>
+
+</Shell>

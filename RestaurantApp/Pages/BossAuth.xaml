@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.BossAuth"
+             Title="" BackgroundColor="Indigo">
+    <ScrollView>
+        <Grid Padding="20"
+              RowSpacing="10"
+              HorizontalOptions="Center"
+              VerticalOptions="Center">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Logo -->
+            <Image Grid.Row="0"
+                   Source="logo.png"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   Margin="0,10" />
+
+            <!-- Email Entry -->
+            <Border Grid.Row="1"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#F0F8FF"
+                    StrokeThickness="0"
+                    WidthRequest="400"
+                    HeightRequest="50"
+                    Margin="0,10"
+                    HorizontalOptions="Center">
+                <Entry Placeholder="Email Giriniz"
+                       BackgroundColor="Transparent"
+                       Margin="10,0"
+                       FontSize="16"
+                       HeightRequest="50" />
+            </Border>
+
+            <!-- Şifre Entry -->
+            <Border Grid.Row="2"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#F0F8FF"
+                    StrokeThickness="0"
+                    WidthRequest="400"
+                    HeightRequest="50"
+                    Margin="0,10"
+                    HorizontalOptions="Center">
+                <Entry Placeholder="Şifre Giriniz"
+                       IsPassword="True"
+                       BackgroundColor="Transparent"
+                       Margin="10,0"
+                       Visual="None"
+                       FontSize="16"
+                       HeightRequest="50" />
+            </Border>
+
+            <!-- Giriş Butonu -->
+            <Border Grid.Row="3"
+                    StrokeShape="RoundRectangle 15"
+                    BackgroundColor="#90EE90"
+                    StrokeThickness="0"
+                    WidthRequest="400"
+                    HeightRequest="50"
+                    Margin="0,10"
+                    HorizontalOptions="Center">
+                <Button Text="Giriş Yap"
+                        BackgroundColor="Transparent"
+                        FontSize="16"
+                        HeightRequest="50"
+                        TextColor="Black" Clicked="OnBossAuthSuccess" />
+            </Border>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

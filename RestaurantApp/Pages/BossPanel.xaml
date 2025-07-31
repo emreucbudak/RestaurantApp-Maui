@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.BossPanel"
+             Title=""
+             BackgroundColor="CadetBlue">
+
+    <ScrollView>
+        <Grid Padding="20"
+              RowSpacing="15"
+              ColumnSpacing="0"
+              HorizontalOptions="Center"
+              VerticalOptions="Center"
+              WidthRequest="320">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!-- Logo -->
+                <RowDefinition Height="50" />
+                <!-- Masalar -->
+                <RowDefinition Height="50" />
+                <!-- Ürün Kategorileri -->
+                <RowDefinition Height="50" />
+                <!-- Ürünler -->
+                <RowDefinition Height="50" />
+                <!-- Siparişler -->
+                <RowDefinition Height="50" />
+                <!-- Onaylanmamış Siparişler -->
+                <RowDefinition Height="50" />
+                <!-- Garsonlar -->
+                <RowDefinition Height="50" />
+                <!-- Çıkış Yap -->
+            </Grid.RowDefinitions>
+
+            <!-- Logo -->
+            <Image Grid.Row="0"
+                   Source="logo.png"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   HeightRequest="120"
+                   WidthRequest="120"
+                   Margin="0,0,0,20" />
+
+            <!-- Butonlar Border içinde -->
+
+            <Border Grid.Row="1"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#E0F7FA"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Masalar"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <Border Grid.Row="2"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#FFF3E0"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Ürün Kategorileri"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <Border Grid.Row="3"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#E8F5E9"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Ürünler"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <Border Grid.Row="4"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#FFEBEE"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Siparişler"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <Border Grid.Row="5"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#E3F2FD"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Onaylanmamış Siparişler"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <Border Grid.Row="6"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="LightGray"
+                    BackgroundColor="#FCE4EC"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Garsonlar"
+                        BackgroundColor="Transparent"
+                        TextColor="Black"
+                        FontSize="16" />
+            </Border>
+
+            <!-- Çıkış Yap Butonu -->
+            <Border Grid.Row="7"
+                    StrokeShape="RoundRectangle 15"
+                    StrokeThickness="1"
+                    Stroke="DarkRed"
+                    BackgroundColor="#FFCDD2"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="Center">
+                <Button Text="Çıkış Yap"
+                        BackgroundColor="Transparent"
+                        TextColor="DarkRed"
+                        FontSize="16"
+                        FontAttributes="Bold" />
+            </Border>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

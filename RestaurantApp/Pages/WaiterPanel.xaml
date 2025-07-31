@@ -1,0 +1,111 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.WaiterPanel"
+             BackgroundColor="CadetBlue">
+
+    <Grid>
+        <!-- Define rows and columns for centering -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Center the content using the middle row and column -->
+        <ScrollView Grid.Row="1" Grid.Column="1">
+            <VerticalStackLayout
+                WidthRequest="320"
+                Spacing="15"
+                Padding="20">
+
+                <!-- Logo -->
+                <Image Source="logo.png"
+                       Aspect="AspectFit"
+                       HeightRequest="120"
+                       WidthRequest="120"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,20" />
+
+                <!-- Masalar Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        BackgroundColor="#E0F7FA"
+                        HorizontalOptions="Fill">
+                    <Button Text="Masalar"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            FontSize="16" />
+                </Border>
+
+                <!-- Menü Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        BackgroundColor="#FFF3E0"
+                        HorizontalOptions="Fill">
+                    <Button Text="Menü"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            FontSize="16" />
+                </Border>
+
+                <!-- Siparişler Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        BackgroundColor="#FFEBEE"
+                        HorizontalOptions="Fill">
+                    <Button Text="Siparişler"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            FontSize="16" />
+                </Border>
+
+                <!-- Onaylanmamış Siparişler Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        BackgroundColor="#E1BEE7"
+                        HorizontalOptions="Fill">
+                    <Button Text="Onaylanmamış Siparişler"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            FontSize="16" />
+                </Border>
+
+                <!-- Sipariş Oluştur Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="LightGray"
+                        BackgroundColor="#C8E6C9"
+                        HorizontalOptions="Fill">
+                    <Button Text="Sipariş Oluştur"
+                            BackgroundColor="Transparent"
+                            TextColor="Black"
+                            FontSize="16" />
+                </Border>
+
+                <!-- Çıkış Yap Butonu -->
+                <Border StrokeShape="RoundRectangle 15"
+                        StrokeThickness="1"
+                        Stroke="DarkRed"
+                        BackgroundColor="#FFCDD2"
+                        HorizontalOptions="Fill">
+                    <Button Text="Çıkış Yap"
+                            BackgroundColor="Transparent"
+                            TextColor="DarkRed"
+                            FontSize="16"
+                            FontAttributes="Bold" />
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RestaurantApp.MainPage"
+    BackgroundColor="Bisque">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <ScrollView Grid.Row="1" Grid.Column="1">
+            <VerticalStackLayout
+                Padding="30"
+                Spacing="30"
+                WidthRequest="{OnPlatform Android=400, iOS=320, WinUI=350}">
+
+                <Image Source="logo.png"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       HeightRequest="120"
+                       WidthRequest="120" />
+
+                <Button Text="Garson Girişi"
+                        BackgroundColor="Purple"
+                        TextColor="White"
+                        HorizontalOptions="Fill"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Clicked="OnWaiterClicked" />
+
+                <Button Text="Kasa (Patron) Girişi"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        HorizontalOptions="Fill"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Clicked="OnBossClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
