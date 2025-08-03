@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.WaiterUnConfirmedOrders"
+             Title="">
+
+    <!-- Restaurant-themed gradient background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFF8E7" Offset="0.0" />
+            <GradientStop Color="#F4E4BC" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header Section with Back Button -->
+        <Border Grid.Row="0"
+                BackgroundColor="#FFFEF7"
+                StrokeThickness="2"
+                Stroke="#D4A574"
+                Margin="15,10,15,5"
+                Padding="20,15">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#8B4513"
+                        Opacity="0.15"
+                        Radius="8"
+                        Offset="0,3" />
+            </Border.Shadow>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Back Button -->
+                <Button Grid.Column="0"
+                        Text="◀ Geri"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="#D4A574"
+                        CornerRadius="20"
+                        HeightRequest="40"
+                        WidthRequest="95"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center"
+                        Clicked="OnBackButtonClicked"
+                        Margin="0,-10,0,0">
+                    <Button.Shadow>
+                        <Shadow Brush="#8B4513"
+                                Opacity="0.25"
+                                Radius="5"
+                                Offset="0,2" />
+                    </Button.Shadow>
+                </Button>
+
+                <!-- Title Section -->
+                <StackLayout Grid.Column="1" 
+                           HorizontalOptions="Center" 
+                           VerticalOptions="Center"
+                           Spacing="3" Margin="-110,-20,0,0">
+                    <Label Text="Onay Bekleyen Siparişlerim"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="#8B4513"
+                           HorizontalOptions="Center" />
+                    <Label Text="⏳ Kendi Oluşturduğum Siparişler"
+                           FontSize="14"
+                           TextColor="#A0522D"
+                           HorizontalOptions="Center" />
+                    <Label Text="Yönetici onayını bekleyen siparişleriniz"
+                           FontSize="11"
+                           TextColor="#A0522D"
+                           Opacity="0.7"
+                           HorizontalOptions="Center" />
+                </StackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Status Banner -->
+        <Border Grid.Row="1"
+                BackgroundColor="#FFF3CD"
+                StrokeThickness="2"
+                Stroke="#F0AD4E"
+                Margin="15,5,15,5"
+                Padding="15,12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10" />
+            </Border.StrokeShape>
+
+            <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                <Label Text="📋" FontSize="20" VerticalOptions="Center" />
+                <StackLayout Spacing="2">
+                    <Label Text="3 sipariş onay bekliyor" 
+                           FontSize="15" 
+                           FontAttributes="Bold" 
+                           TextColor="#8B4513" />
+                    <Label Text="Yönetici onayladığında bildirim alacaksınız" 
+                           FontSize="12" 
+                           TextColor="#A0522D"
+                           Opacity="0.8" />
+                </StackLayout>
+                <Label Text="⌛" FontSize="20" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Unconfirmed Orders List -->
+        <ScrollView Grid.Row="2" Margin="15,5,15,5">
+            <StackLayout Spacing="12" Padding="5">
+
+                <!-- Onay Bekleyen Sipariş 1 -->
+                <Border BackgroundColor="#FFFEF7"
+                        StrokeThickness="2"
+                        Stroke="#FFB347"
+                        Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#FFB347"
+                                Opacity="0.15"
+                                Radius="6"
+                                Offset="0,2" />
+                    </Border.Shadow>
+
+                    <StackLayout Spacing="12">
+                        <!-- Sipariş Başlığı -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackLayout Grid.Column="0" Spacing="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="⏰" FontSize="16" VerticalOptions="Center" />
+                                    <Label Text="Masa 3"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#8B4513"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="15:45 - 03.08.2025"
+                                       FontSize="12"
+                                       TextColor="#A0522D"
+                                       FontAttributes="Italic" />
+                                <Border BackgroundColor="#FFF3CD" StrokeThickness="1" Stroke="#F0AD4E" Padding="6,3" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="Onay Bekliyor" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" />
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="1" Spacing="3" HorizontalOptions="End">
+                                <Border BackgroundColor="#FFB347" StrokeThickness="0" Padding="12,6">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </Border.StrokeShape>
+                                    <Label Text="185 ₺" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                </Border>
+                                <Label Text="3 ürün" FontSize="11" TextColor="#A0522D" HorizontalOptions="Center" />
+                            </StackLayout>
+                        </Grid>
+
+                        <!-- Sipariş Detayları -->
+                        <Border BackgroundColor="#F9F6F0"
+                                StrokeThickness="1"
+                                Stroke="#CD853F"
+                                Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <StackLayout Spacing="6">
+                                <Label Text="Sipariş Detayları:" FontSize="13" FontAttributes="Bold" TextColor="#8B4513" />
+                                <Label Text="• Izgara Köfte x2 (140 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Türk Çayı x1 (8 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Baklava x1 (37 ₺)" FontSize="12" TextColor="#A0522D" />
+
+                                <Border BackgroundColor="#E8F4FD" StrokeThickness="1" Stroke="#B3D9FF" Padding="8,6" Margin="0,5,0,0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="6" />
+                                    </Border.StrokeShape>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="💬" FontSize="12" VerticalOptions="Center" />
+                                        <Label Text="Köfteler az pişmiş olsun lütfen." FontSize="11" TextColor="#4A90E2" FontAttributes="Italic" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </StackLayout>
+                        </Border>
+
+                        <!-- Durum Bilgisi -->
+                        <Border BackgroundColor="#FFF8DC" StrokeThickness="1" Stroke="#DDD" Padding="10,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="📤" FontSize="14" VerticalOptions="Center" />
+                                <Label Text="Sipariş yöneticiye gönderildi, onay bekleniyor..." 
+                                       FontSize="12" 
+                                       TextColor="#8B4513" 
+                                       FontAttributes="Italic"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+                <!-- Onay Bekleyen Sipariş 2 -->
+                <Border BackgroundColor="#FFFEF7"
+                        StrokeThickness="2"
+                        Stroke="#FF8C00"
+                        Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#FF8C00"
+                                Opacity="0.15"
+                                Radius="6"
+                                Offset="0,2" />
+                    </Border.Shadow>
+
+                    <StackLayout Spacing="12">
+                        <!-- Sipariş Başlığı -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackLayout Grid.Column="0" Spacing="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="⏰" FontSize="16" VerticalOptions="Center" />
+                                    <Label Text="Masa 7"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#8B4513"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="14:30 - 03.08.2025"
+                                       FontSize="12"
+                                       TextColor="#A0522D"
+                                       FontAttributes="Italic" />
+                                <Border BackgroundColor="#FFF3CD" StrokeThickness="1" Stroke="#F0AD4E" Padding="6,3" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="Onay Bekliyor" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" />
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="1" Spacing="3" HorizontalOptions="End">
+                                <Border BackgroundColor="#FF8C00" StrokeThickness="0" Padding="12,6">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </Border.StrokeShape>
+                                    <Label Text="267 ₺" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                </Border>
+                                <Label Text="5 ürün" FontSize="11" TextColor="#A0522D" HorizontalOptions="Center" />
+                            </StackLayout>
+                        </Grid>
+
+                        <!-- Sipariş Detayları -->
+                        <Border BackgroundColor="#F9F6F0"
+                                StrokeThickness="1"
+                                Stroke="#CD853F"
+                                Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <StackLayout Spacing="6">
+                                <Label Text="Sipariş Detayları:" FontSize="13" FontAttributes="Bold" TextColor="#8B4513" />
+                                <Label Text="• Kuzu Tandır x1 (120 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Mercimek Çorbası x1 (25 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Ayran x2 (24 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Sütlaç x2 (50 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Türk Çayı x3 (48 ₺)" FontSize="12" TextColor="#A0522D" />
+                            </StackLayout>
+                        </Border>
+
+                        <!-- Durum Bilgisi -->
+                        <Border BackgroundColor="#FFF8DC" StrokeThickness="1" Stroke="#DDD" Padding="10,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="📤" FontSize="14" VerticalOptions="Center" />
+                                <Label Text="Sipariş yöneticiye gönderildi, onay bekleniyor..." 
+                                       FontSize="12" 
+                                       TextColor="#8B4513" 
+                                       FontAttributes="Italic"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+                <!-- Onay Bekleyen Sipariş 3 -->
+                <Border BackgroundColor="#FFFEF7"
+                        StrokeThickness="2"
+                        Stroke="#9370DB"
+                        Padding="18">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#9370DB"
+                                Opacity="0.15"
+                                Radius="6"
+                                Offset="0,2" />
+                    </Border.Shadow>
+
+                    <StackLayout Spacing="12">
+                        <!-- Sipariş Başlığı -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackLayout Grid.Column="0" Spacing="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="⏰" FontSize="16" VerticalOptions="Center" />
+                                    <Label Text="Masa 12"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#8B4513"
+                                           VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="13:15 - 03.08.2025"
+                                       FontSize="12"
+                                       TextColor="#A0522D"
+                                       FontAttributes="Italic" />
+                                <Border BackgroundColor="#FFF3CD" StrokeThickness="1" Stroke="#F0AD4E" Padding="6,3" HorizontalOptions="Start">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10" />
+                                    </Border.StrokeShape>
+                                    <Label Text="Onay Bekliyor" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" />
+                                </Border>
+                            </StackLayout>
+
+                            <StackLayout Grid.Column="1" Spacing="3" HorizontalOptions="End">
+                                <Border BackgroundColor="#9370DB" StrokeThickness="0" Padding="12,6">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="15" />
+                                    </Border.StrokeShape>
+                                    <Label Text="158 ₺" FontSize="16" FontAttributes="Bold" TextColor="White" />
+                                </Border>
+                                <Label Text="2 ürün" FontSize="11" TextColor="#A0522D" HorizontalOptions="Center" />
+                            </StackLayout>
+                        </Grid>
+
+                        <!-- Sipariş Detayları -->
+                        <Border BackgroundColor="#F9F6F0"
+                                StrokeThickness="1"
+                                Stroke="#CD853F"
+                                Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <StackLayout Spacing="6">
+                                <Label Text="Sipariş Detayları:" FontSize="13" FontAttributes="Bold" TextColor="#8B4513" />
+                                <Label Text="• Tavuk Şiş x2 (150 ₺)" FontSize="12" TextColor="#A0522D" />
+                                <Label Text="• Türk Çayı x1 (8 ₺)" FontSize="12" TextColor="#A0522D" />
+
+                                <Border BackgroundColor="#E8F4FD" StrokeThickness="1" Stroke="#B3D9FF" Padding="8,6" Margin="0,5,0,0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="6" />
+                                    </Border.StrokeShape>
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="💬" FontSize="12" VerticalOptions="Center" />
+                                        <Label Text="Acı sos ekstra istiyoruz." FontSize="11" TextColor="#4A90E2" FontAttributes="Italic" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </StackLayout>
+                        </Border>
+
+                        <!-- Durum Bilgisi -->
+                        <Border BackgroundColor="#FFF8DC" StrokeThickness="1" Stroke="#DDD" Padding="10,8">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="📤" FontSize="14" VerticalOptions="Center" />
+                                <Label Text="Sipariş yöneticiye gönderildi, onay bekleniyor..." 
+                                       FontSize="12" 
+                                       TextColor="#8B4513" 
+                                       FontAttributes="Italic"
+                                       VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+
+        <!-- Footer with Status Information -->
+        <Border Grid.Row="3"
+                BackgroundColor="#FFFEF7"
+                StrokeThickness="2"
+                Stroke="#D4A574"
+                Margin="15,5,15,10"
+                Padding="20,15">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="15" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#8B4513"
+                        Opacity="0.15"
+                        Radius="8"
+                        Offset="0,3" />
+            </Border.Shadow>
+
+            <StackLayout Spacing="10">
+                <Label Text="📊 Onay Bekleyen Siparişleriniz" 
+                       FontSize="14" 
+                       FontAttributes="Bold" 
+                       TextColor="#8B4513" 
+                       HorizontalOptions="Center" />
+
+                <HorizontalStackLayout Spacing="25" HorizontalOptions="Center">
+                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                        <Label Text="⏳" FontSize="16" HorizontalOptions="Center" />
+                        <Label Text="Bekleyen" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
+                        <Label Text="3" FontSize="13" FontAttributes="Bold" TextColor="#FFB347" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                        <Label Text="💰" FontSize="16" HorizontalOptions="Center" />
+                        <Label Text="Toplam Tutar" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
+                        <Label Text="610 ₺" FontSize="13" FontAttributes="Bold" TextColor="#D4A574" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                        <Label Text="🍽️" FontSize="16" HorizontalOptions="Center" />
+                        <Label Text="Ürün Sayısı" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
+                        <Label Text="10" FontSize="13" FontAttributes="Bold" TextColor="#A0522D" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    <Button Text="🔄 Yenile"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            TextColor="White"
+                            BackgroundColor="#D4A574"
+                            CornerRadius="15"
+                            HeightRequest="35"
+                            WidthRequest="80">
+                        <Button.Shadow>
+                            <Shadow Brush="#8B4513" Opacity="0.3" Radius="3" Offset="0,1" />
+                        </Button.Shadow>
+                    </Button>
+                </HorizontalStackLayout>
+            </StackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

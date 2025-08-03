@@ -1,0 +1,9 @@
+namespace RestaurantApp.Pages;
+
+public partial class Products : ContentPage
+{
+	public Products()
+	{
+		InitializeComponent();
+	}
+}

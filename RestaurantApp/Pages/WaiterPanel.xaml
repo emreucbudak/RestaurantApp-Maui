@@ -1,111 +1,273 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RestaurantApp.Pages.WaiterPanel"
-             BackgroundColor="Bisque">
+             Title="">
 
-    <Grid>
-        <!-- Define rows and columns for centering -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <!-- Restaurant-themed gradient background -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FFF8E7" Offset="0.0" />
+            <GradientStop Color="#F4E4BC" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
 
-        <!-- Center the content using the middle row and column -->
-        <ScrollView Grid.Row="1" Grid.Column="1">
-            <VerticalStackLayout
-                WidthRequest="320"
-                Spacing="15"
-                Padding="20">
+    <ScrollView>
+        <!-- Simplified Grid with proper centering -->
+        <Grid Padding="20" 
+              HorizontalOptions="FillAndExpand" 
+              VerticalOptions="CenterAndExpand">
 
-                <!-- Logo -->
-                <Image Source="logo.png"
-                       Aspect="AspectFit"
-                       HeightRequest="120"
-                       WidthRequest="120"
-                       HorizontalOptions="Center"
-                       Margin="0,0,0,20" />
+            <!-- Main content container with restaurant card design -->
+            <Border BackgroundColor="#FFFEF7"
+                    StrokeThickness="2"
+                    Stroke="#D4A574"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    MaximumWidthRequest="400"
+                    WidthRequest="{OnPlatform Android=350, iOS=320, WinUI=380}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#8B4513"
+                        Opacity="0.15"
+                        Radius="20"
+                        Offset="0,8" />
+                </Border.Shadow>
 
-                <!-- Masalar Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="LightGray"
-                        BackgroundColor="#E0F7FA"
-                        HorizontalOptions="Fill">
-                    <Button Text="Masalar"
-                            BackgroundColor="Transparent"
-                            TextColor="Black"
-                            FontSize="16" />
-                </Border>
+                <VerticalStackLayout
+                Padding="30,40"
+                Spacing="20"
+                HorizontalOptions="Fill">
 
-                <!-- Menü Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="LightGray"
-                        BackgroundColor="#FFF3E0"
-                        HorizontalOptions="Fill">
-                    <Button Text="Menü"
-                            BackgroundColor="Transparent"
-                            TextColor="Black"
-                            FontSize="16" Clicked="OnButtonClickedForMenu" />
-                </Border>
+                    <!-- Logo container with warm restaurant background -->
+                    <Border BackgroundColor="#F5E6D3"
+                            StrokeThickness="3"
+                            Stroke="#CD853F"
+                            Padding="20"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="50" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#8B4513"
+                                    Opacity="0.2"
+                                    Radius="8"
+                                    Offset="0,3" />
+                        </Border.Shadow>
+                        <Image Source="logo.png"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               HeightRequest="80"
+                               WidthRequest="80" />
+                    </Border>
 
-                <!-- Siparişler Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="LightGray"
-                        BackgroundColor="#FFEBEE"
-                        HorizontalOptions="Fill">
-                    <Button Text="Siparişler"
-                            BackgroundColor="Transparent"
-                            TextColor="Black"
-                            FontSize="16" />
-                </Border>
+                    <!-- Title text -->
+                    <Label Text="👨‍💼 Garson Paneli"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#8B4513"
+                           HorizontalOptions="Center"
+                           Margin="0,5,0,15" />
 
-                <!-- Onaylanmamış Siparişler Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="LightGray"
-                        BackgroundColor="#E1BEE7"
-                        HorizontalOptions="Fill">
-                    <Button Text="Onaylanmamış Siparişler"
-                            BackgroundColor="Transparent"
-                            TextColor="Black"
-                            FontSize="16" />
-                </Border>
+                    <!-- Tables Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="🪑 Masalar"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55" Clicked="OnDesksClicked">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#26C6DA" Offset="0.0" />
+                                    <GradientStop Color="#00ACC1" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#00838F"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
 
-                <!-- Sipariş Oluştur Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="LightGray"
-                        BackgroundColor="#C8E6C9"
-                        HorizontalOptions="Fill">
-                    <Button Text="Sipariş Oluştur"
-                            BackgroundColor="Transparent"
-                            TextColor="Black"
-                            FontSize="16" />
-                </Border>
+                    <!-- Menu Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="🍽️ Menü"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55"
+                                Clicked="OnButtonClickedForMenu">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FFB74D" Offset="0.0" />
+                                    <GradientStop Color="#FF9800" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#F57C00"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
 
-                <!-- Çıkış Yap Butonu -->
-                <Border StrokeShape="RoundRectangle 15"
-                        StrokeThickness="1"
-                        Stroke="DarkRed"
-                        BackgroundColor="#FFCDD2"
-                        HorizontalOptions="Fill">
-                    <Button Text="Çıkış Yap"
-                            BackgroundColor="Transparent"
-                            TextColor="DarkRed"
-                            FontSize="16"
-                            FontAttributes="Bold" />
-                </Border>
+                    <!-- Orders Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="📋 Siparişler"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55" Clicked="OnOrderButtonClicked">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#EF5350" Offset="0.0" />
+                                    <GradientStop Color="#E53935" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#C62828"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
 
-            </VerticalStackLayout>
-        </ScrollView>
-    </Grid>
+                    <!-- Pending Orders Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="⏳ Onaylanmamış Siparişler"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55" Clicked="OnUnConfirmedOrdersButtons">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#AB47BC" Offset="0.0" />
+                                    <GradientStop Color="#8E24AA" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#6A1B9A"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
 
+                    <!-- Create Order Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="➕ Sipariş Oluştur"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55" Clicked="OnCreateOrderButton">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#66BB6A" Offset="0.0" />
+                                    <GradientStop Color="#4CAF50" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#2E7D32"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
+
+                    <!-- Decorative separator -->
+                    <BoxView HeightRequest="2"
+                             BackgroundColor="#CD853F"
+                             HorizontalOptions="Fill"
+                             Margin="20,15"
+                             Opacity="0.6" />
+
+                    <!-- Logout Button -->
+                    <Border BackgroundColor="#FFFEF7"
+                            StrokeThickness="2"
+                            Stroke="#CD853F"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Border.Shadow>
+                            <Shadow Brush="#8B4513"
+                                    Opacity="0.15"
+                                    Radius="6"
+                                    Offset="0,2" />
+                        </Border.Shadow>
+                        <Button Text="🚪 Çıkış Yap"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#8B4513"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Optional decorative elements with better positioning -->
+            <Ellipse Fill="#26C6DA"
+                 Opacity="0.1"
+                 HeightRequest="100"
+                 WidthRequest="100"
+                 HorizontalOptions="Start"
+                 VerticalOptions="Start"
+                 Margin="-50,-50,0,0" />
+
+            <Ellipse Fill="#FFB74D"
+                 Opacity="0.1"
+                 HeightRequest="120"
+                 WidthRequest="120"
+                 HorizontalOptions="End"
+                 VerticalOptions="Start"
+                 Margin="0,-60,-60,0" />
+
+        </Grid>
+    </ScrollView>
 </ContentPage>

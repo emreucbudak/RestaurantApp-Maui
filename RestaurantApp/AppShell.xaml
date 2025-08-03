@@ -4,7 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:RestaurantApp"
-    xmlns:pages="clr-namespace:RestaurantApp.Pages;assembly=RestaurantApp"
+    xmlns:pages="clr-namespace:RestaurantApp.Pages"
     Title="Restaurant Yönetim"
     FlyoutBehavior="Disabled"
     BackgroundColor="Bisque">
@@ -28,9 +28,48 @@
     <ShellContent
         ContentTemplate="{DataTemplate pages:WaiterPanel}"
         Route="WaiterPanel" />
-    <ShellContent ContentTemplate="{DataTemplate pages:WaiterDashboard}"
-                  Route="WaiterDashboard"/>
-    <ShellContent ContentTemplate="{DataTemplate pages:Menu}"
-                  Route="Menu"/>
+
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:Menu}"
+        Route="Menu" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:Desks}"
+        Route="Desks" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:Orders}"
+        Route="Orders" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:UnConfirmedOrders}"
+        Route="UnConfirmedOrders" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:CreateOrder}"
+        Route="CreateOrder" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:BossDesks}"
+        Route="BossDesks" />
+
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:WaitersList}"
+        Route="WaitersList" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:WaiterOrders}"
+        Route="WaiterOrders" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:WaiterUnConfirmedOrders}"
+        Route="WaiterUnConfirmedOrders" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:Products}"
+        Route="Products" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:BossMenu}"
+        Route="BossMenu" />
+
+
 
 </Shell>
