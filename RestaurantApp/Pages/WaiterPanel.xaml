@@ -217,6 +217,64 @@
                         </Button>
                     </Border>
 
+                    <!-- Request Permission Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="🙋‍♂️ İzin Al"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#42A5F5" Offset="0.0" />
+                                    <GradientStop Color="#1E88E5" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#1565C0"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
+
+                    <!-- Take a Break Button -->
+                    <Border BackgroundColor="Transparent"
+                            StrokeThickness="0"
+                            Padding="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="15" />
+                        </Border.StrokeShape>
+                        <Button Text="☕ Molaya Çık"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                HorizontalOptions="Fill"
+                                CornerRadius="15"
+                                HeightRequest="55">
+                            <Button.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FF7043" Offset="0.0" />
+                                    <GradientStop Color="#F4511E" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                            <Button.Shadow>
+                                <Shadow Brush="#D84315"
+                                        Opacity="0.3"
+                                        Radius="8"
+                                        Offset="0,3" />
+                            </Button.Shadow>
+                        </Button>
+                    </Border>
+
                     <!-- Decorative separator -->
                     <BoxView HeightRequest="2"
                              BackgroundColor="#CD853F"
@@ -245,7 +303,7 @@
                                 BackgroundColor="Transparent"
                                 HorizontalOptions="Fill"
                                 CornerRadius="15"
-                                HeightRequest="55" />
+                                HeightRequest="55" Clicked="OnLogOutButton" />
                     </Border>
 
                 </VerticalStackLayout>

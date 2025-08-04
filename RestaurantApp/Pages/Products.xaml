@@ -12,13 +12,12 @@
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <Grid>
+    <Grid RowSpacing="10" Padding="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
@@ -26,16 +25,13 @@
                 BackgroundColor="#FFFEF7"
                 StrokeThickness="2"
                 Stroke="#D4A574"
-                Margin="15,10,15,5"
-                Padding="20,15">
+                Padding="20,15"
+                Margin="0,0,0,5">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="15" />
             </Border.StrokeShape>
             <Border.Shadow>
-                <Shadow Brush="#8B4513"
-                        Opacity="0.15"
-                        Radius="8"
-                        Offset="0,3" />
+                <Shadow Brush="#8B4513" Opacity="0.15" Radius="8" Offset="0,3" />
             </Border.Shadow>
 
             <Grid>
@@ -56,20 +52,10 @@
                         WidthRequest="95"
                         HorizontalOptions="Start"
                         VerticalOptions="Center"
-                        Margin="0,-5,0,0">
-                    <Button.Shadow>
-                        <Shadow Brush="#8B4513"
-                                Opacity="0.25"
-                                Radius="5"
-                                Offset="0,2" />
-                    </Button.Shadow>
-                </Button>
+                        Margin="0,-5,0,0"  Clicked="OnBackButton"/>
 
                 <!-- Title Section -->
-                <StackLayout Grid.Column="1" 
-                           HorizontalOptions="Center" 
-                           VerticalOptions="Center"
-                           Spacing="3" Margin="-110,-15,0,0">
+                <StackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="3" Margin="-110,-15,0,0">
                     <Label Text="Ürün Yönetimi"
                            FontSize="22"
                            FontAttributes="Bold"
@@ -93,51 +79,21 @@
                 BackgroundColor="#F5E6D3"
                 StrokeThickness="1"
                 Stroke="#CD853F"
-                Margin="15,5,15,5"
-                Padding="15,12">
+                Padding="15,12"
+                Margin="0,0,0,5">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="10" />
             </Border.StrokeShape>
 
             <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
                 <Button Text="➕ Ürün Ekle"
-                        FontSize="13"
+                        FontSize="16"
                         FontAttributes="Bold"
                         TextColor="White"
                         BackgroundColor="#32CD32"
                         CornerRadius="18"
-                        HeightRequest="40"
-                        WidthRequest="110">
-                    <Button.Shadow>
-                        <Shadow Brush="#228B22" Opacity="0.3" Radius="4" Offset="0,2" />
-                    </Button.Shadow>
-                </Button>
-
-                <Button Text="📊 Rapor"
-                        FontSize="13"
-                        FontAttributes="Bold"
-                        TextColor="White"
-                        BackgroundColor="#4169E1"
-                        CornerRadius="18"
-                        HeightRequest="40"
-                        WidthRequest="90">
-                    <Button.Shadow>
-                        <Shadow Brush="#191970" Opacity="0.3" Radius="4" Offset="0,2" />
-                    </Button.Shadow>
-                </Button>
-
-                <Button Text="🔄 Yenile"
-                        FontSize="13"
-                        FontAttributes="Bold"
-                        TextColor="White"
-                        BackgroundColor="#D4A574"
-                        CornerRadius="18"
-                        HeightRequest="40"
-                        WidthRequest="90">
-                    <Button.Shadow>
-                        <Shadow Brush="#8B4513" Opacity="0.3" Radius="4" Offset="0,2" />
-                    </Button.Shadow>
-                </Button>
+                        HeightRequest="45"
+                        WidthRequest="140" Clicked="OnAddButtonClicked"/>
             </HorizontalStackLayout>
         </Border>
 
@@ -146,436 +102,99 @@
                 BackgroundColor="#FFFEF7"
                 StrokeThickness="1"
                 Stroke="#CD853F"
-                Margin="15,5,15,5"
-                Padding="10,8">
+                Padding="10,8"
+                Margin="0,0,0,5">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="8" />
             </Border.StrokeShape>
 
             <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                <HorizontalStackLayout Spacing="10">
-                    <Button x:Name="btnAllCategories"
-                            Text="Tümü"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="White"
-                            BackgroundColor="#8B4513"
-                            CornerRadius="15"
-                            HeightRequest="32"
-                            WidthRequest="60" />
-                    <Button Text="🍖 Ana Yemek"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="#8B4513"
-                            BackgroundColor="#F9F6F0"
-                            CornerRadius="15"
-                            HeightRequest="32"
-                            WidthRequest="95" />
-                    <Button Text="🍲 Çorba"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="#8B4513"
-                            BackgroundColor="#F9F6F0"
-                            CornerRadius="15"
-                            HeightRequest="32"
-                            WidthRequest="75" />
-                    <Button Text="🥤 İçecek"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="#8B4513"
-                            BackgroundColor="#F9F6F0"
-                            CornerRadius="15"
-                            HeightRequest="32"
-                            WidthRequest="75" />
-                    <Button Text="🍰 Tatlı"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            TextColor="#8B4513"
-                            BackgroundColor="#F9F6F0"
-                            CornerRadius="15"
-                            HeightRequest="32"
-                            WidthRequest="65" />
+                <HorizontalStackLayout
+                    BindableLayout.ItemsSource="{Binding CategoriesWithProducts}"
+                    Spacing="10">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Button Text="{Binding CategoryName}"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="White"
+                                    BackgroundColor="#8B4513"
+                                    CornerRadius="15"
+                                    HeightRequest="32"
+                                    WidthRequest="95" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
                 </HorizontalStackLayout>
             </ScrollView>
         </Border>
 
         <!-- Products List -->
-        <ScrollView Grid.Row="3" Margin="15,5,15,5">
-            <StackLayout Spacing="12" Padding="5">
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding CategoriesWithProducts}"
+                        SelectionMode="None"
+                        Margin="0,0,0,10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <StackLayout Margin="0,10,0,20">
+                        <!-- Kategori Başlığı -->
+                        <Label Text="{Binding CategoryName}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="#8B4513"
+                               Margin="0,0,0,10" />
 
-                <!-- Ana Yemek Kategorisi -->
-                <Label Text="🍖 Ana Yemekler" 
-                       FontSize="18" 
-                       FontAttributes="Bold" 
-                       TextColor="#8B4513" 
-                       Margin="0,10,0,5" />
+                        <!-- O kategorideki ürünler -->
+                        <CollectionView ItemsSource="{Binding Products}"
+                                        SelectionMode="None"
+                                        Margin="10,0,0,0"
+                                        ItemsLayout="VerticalList">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="#FFFEF7"
+                                            StrokeThickness="2"
+                                            Stroke="#D4A574"
+                                            Padding="12"
+                                            Margin="0,0,0,10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
 
-                <!-- Ürün 1: Izgara Köfte -->
-                <Border BackgroundColor="#FFFEF7"
-                        StrokeThickness="2"
-                        Stroke="#D4A574"
-                        Padding="18">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="#8B4513" Opacity="0.1" Radius="5" Offset="0,2" />
-                    </Border.Shadow>
+                                            <StackLayout Grid.Column="0" Spacing="4">
+                                                <Label Text="{Binding ProductName}"
+                                                       FontSize="16"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#8B4513" />
+                                                <Label Text="{Binding ProductDescription}"
+                                                       FontSize="12"
+                                                       TextColor="#A0522D" />
+                                                <Label Text="{Binding ProductPrice, StringFormat='💰 {0} ₺'}"
+                                                       FontSize="14"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#D4A574" />
+                                            </StackLayout>
 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <!-- Ürün İkonu -->
-                        <Border Grid.Column="0"
-                                BackgroundColor="#F5E6D3"
-                                StrokeThickness="1"
-                                Stroke="#CD853F"
-                                WidthRequest="50"
-                                HeightRequest="50"
-                                VerticalOptions="Start">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Label Text="🍖" 
-                                   FontSize="24" 
-                                   HorizontalOptions="Center" 
-                                   VerticalOptions="Center" />
-                        </Border>
-
-                        <!-- Ürün Bilgileri -->
-                        <StackLayout Grid.Column="1" Spacing="6" Margin="15,0,15,0">
-                            <HorizontalStackLayout Spacing="10">
-                                <Label Text="Izgara Köfte" 
-                                       FontSize="16" 
-                                       FontAttributes="Bold" 
-                                       TextColor="#8B4513"
-                                       VerticalOptions="Center" />
-                                <Border BackgroundColor="#90EE90" StrokeThickness="0" Padding="6,2" VerticalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
-                                    </Border.StrokeShape>
-                                    <Label Text="Stokta" FontSize="10" FontAttributes="Bold" TextColor="#006400" />
-                                </Border>
-                            </HorizontalStackLayout>
-
-                            <Label Text="Taze kıyma ile hazırlanan lezzetli köfte" 
-                                   FontSize="12" 
-                                   TextColor="#A0522D" />
-
-                            <HorizontalStackLayout Spacing="15">
-                                <Label Text="💰 85 ₺" FontSize="14" FontAttributes="Bold" TextColor="#D4A574" />
-                                <Label Text="📦 Stok: 24" FontSize="12" TextColor="#8B4513" />
-                                <Label Text="⭐ 4.8" FontSize="12" TextColor="#FFD700" />
-                            </HorizontalStackLayout>
-                        </StackLayout>
-
-                        <!-- Aksiyon Butonları -->
-                        <StackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
-                            <Button Text="✏️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#4169E1"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                            <Button Text="🗑️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#DC143C"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                        </StackLayout>
-                    </Grid>
-                </Border>
-
-                <!-- Ürün 2: Kuzu Tandır -->
-                <Border BackgroundColor="#FFFEF7"
-                        StrokeThickness="2"
-                        Stroke="#D4A574"
-                        Padding="18">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="#8B4513" Opacity="0.1" Radius="5" Offset="0,2" />
-                    </Border.Shadow>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0"
-                                BackgroundColor="#F5E6D3"
-                                StrokeThickness="1"
-                                Stroke="#CD853F"
-                                WidthRequest="50"
-                                HeightRequest="50"
-                                VerticalOptions="Start">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Label Text="🥩" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-
-                        <StackLayout Grid.Column="1" Spacing="6" Margin="15,0,15,0">
-                            <HorizontalStackLayout Spacing="10">
-                                <Label Text="Kuzu Tandır" FontSize="16" FontAttributes="Bold" TextColor="#8B4513" VerticalOptions="Center" />
-                                <Border BackgroundColor="#FFB6C1" StrokeThickness="0" Padding="6,2" VerticalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
-                                    </Border.StrokeShape>
-                                    <Label Text="Az Stok" FontSize="10" FontAttributes="Bold" TextColor="#8B0000" />
-                                </Border>
-                            </HorizontalStackLayout>
-
-                            <Label Text="Özel baharatlarla marine edilmiş kuzu eti" FontSize="12" TextColor="#A0522D" />
-
-                            <HorizontalStackLayout Spacing="15">
-                                <Label Text="💰 120 ₺" FontSize="14" FontAttributes="Bold" TextColor="#D4A574" />
-                                <Label Text="📦 Stok: 3" FontSize="12" TextColor="#DC143C" FontAttributes="Bold" />
-                                <Label Text="⭐ 4.9" FontSize="12" TextColor="#FFD700" />
-                            </HorizontalStackLayout>
-                        </StackLayout>
-
-                        <StackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
-                            <Button Text="✏️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#4169E1"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                            <Button Text="🗑️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#DC143C"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                        </StackLayout>
-                    </Grid>
-                </Border>
-
-                <!-- Çorba Kategorisi -->
-                <Label Text="🍲 Çorbalar" 
-                       FontSize="18" 
-                       FontAttributes="Bold" 
-                       TextColor="#8B4513" 
-                       Margin="0,20,0,5" />
-
-                <!-- Ürün 3: Mercimek Çorbası -->
-                <Border BackgroundColor="#FFFEF7"
-                        StrokeThickness="2"
-                        Stroke="#D4A574"
-                        Padding="18">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="#8B4513" Opacity="0.1" Radius="5" Offset="0,2" />
-                    </Border.Shadow>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0"
-                                BackgroundColor="#F5E6D3"
-                                StrokeThickness="1"
-                                Stroke="#CD853F"
-                                WidthRequest="50"
-                                HeightRequest="50"
-                                VerticalOptions="Start">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Label Text="🍲" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-
-                        <StackLayout Grid.Column="1" Spacing="6" Margin="15,0,15,0">
-                            <HorizontalStackLayout Spacing="10">
-                                <Label Text="Mercimek Çorbası" FontSize="16" FontAttributes="Bold" TextColor="#8B4513" VerticalOptions="Center" />
-                                <Border BackgroundColor="#90EE90" StrokeThickness="0" Padding="6,2" VerticalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
-                                    </Border.StrokeShape>
-                                    <Label Text="Stokta" FontSize="10" FontAttributes="Bold" TextColor="#006400" />
-                                </Border>
-                            </HorizontalStackLayout>
-
-                            <Label Text="Geleneksel tarif ile hazırlanan sıcak çorba" FontSize="12" TextColor="#A0522D" />
-
-                            <HorizontalStackLayout Spacing="15">
-                                <Label Text="💰 25 ₺" FontSize="14" FontAttributes="Bold" TextColor="#D4A574" />
-                                <Label Text="📦 Stok: 15" FontSize="12" TextColor="#8B4513" />
-                                <Label Text="⭐ 4.7" FontSize="12" TextColor="#FFD700" />
-                            </HorizontalStackLayout>
-                        </StackLayout>
-
-                        <StackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
-                            <Button Text="✏️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#4169E1"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                            <Button Text="🗑️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#DC143C"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                        </StackLayout>
-                    </Grid>
-                </Border>
-
-                <!-- İçecek Kategorisi -->
-                <Label Text="🥤 İçecekler" 
-                       FontSize="18" 
-                       FontAttributes="Bold" 
-                       TextColor="#8B4513" 
-                       Margin="0,20,0,5" />
-
-                <!-- Ürün 4: Türk Çayı -->
-                <Border BackgroundColor="#FFFEF7"
-                        StrokeThickness="2"
-                        Stroke="#D4A574"
-                        Padding="18">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="12" />
-                    </Border.StrokeShape>
-                    <Border.Shadow>
-                        <Shadow Brush="#8B4513" Opacity="0.1" Radius="5" Offset="0,2" />
-                    </Border.Shadow>
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="60" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-
-                        <Border Grid.Column="0"
-                                BackgroundColor="#F5E6D3"
-                                StrokeThickness="1"
-                                Stroke="#CD853F"
-                                WidthRequest="50"
-                                HeightRequest="50"
-                                VerticalOptions="Start">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="10" />
-                            </Border.StrokeShape>
-                            <Label Text="🫖" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
-                        </Border>
-
-                        <StackLayout Grid.Column="1" Spacing="6" Margin="15,0,15,0">
-                            <HorizontalStackLayout Spacing="10">
-                                <Label Text="Türk Çayı" FontSize="16" FontAttributes="Bold" TextColor="#8B4513" VerticalOptions="Center" />
-                                <Border BackgroundColor="#90EE90" StrokeThickness="0" Padding="6,2" VerticalOptions="Center">
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="8" />
-                                    </Border.StrokeShape>
-                                    <Label Text="Stokta" FontSize="10" FontAttributes="Bold" TextColor="#006400" />
-                                </Border>
-                            </HorizontalStackLayout>
-
-                            <Label Text="Geleneksel demlik çayı, taze demleme" FontSize="12" TextColor="#A0522D" />
-
-                            <HorizontalStackLayout Spacing="15">
-                                <Label Text="💰 8 ₺" FontSize="14" FontAttributes="Bold" TextColor="#D4A574" />
-                                <Label Text="📦 Stok: 50+" FontSize="12" TextColor="#8B4513" />
-                                <Label Text="⭐ 4.6" FontSize="12" TextColor="#FFD700" />
-                            </HorizontalStackLayout>
-                        </StackLayout>
-
-                        <StackLayout Grid.Column="2" Spacing="8" HorizontalOptions="End">
-                            <Button Text="✏️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#4169E1"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                            <Button Text="🗑️"
-                                    FontSize="14"
-                                    TextColor="White"
-                                    BackgroundColor="#DC143C"
-                                    CornerRadius="15"
-                                    WidthRequest="35"
-                                    HeightRequest="35" />
-                        </StackLayout>
-                    </Grid>
-                </Border>
-
-            </StackLayout>
-        </ScrollView>
-
-        <!-- Footer Statistics -->
-        <Border Grid.Row="4"
-                BackgroundColor="#FFFEF7"
-                StrokeThickness="2"
-                Stroke="#D4A574"
-                Margin="15,5,15,10"
-                Padding="20,15">
-            <Border.StrokeShape>
-                <RoundRectangle CornerRadius="15" />
-            </Border.StrokeShape>
-            <Border.Shadow>
-                <Shadow Brush="#8B4513"
-                        Opacity="0.15"
-                        Radius="8"
-                        Offset="0,3" />
-            </Border.Shadow>
-
-            <StackLayout Spacing="10">
-                <Label Text="📊 Ürün İstatistikleri" 
-                       FontSize="14" 
-                       FontAttributes="Bold" 
-                       TextColor="#8B4513" 
-                       HorizontalOptions="Center" />
-
-                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <Label Text="🍽️" FontSize="16" HorizontalOptions="Center" />
-                        <Label Text="Toplam Ürün" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
-                        <Label Text="47" FontSize="13" FontAttributes="Bold" TextColor="#D4A574" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <Label Text="✅" FontSize="16" HorizontalOptions="Center" />
-                        <Label Text="Stokta" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
-                        <Label Text="42" FontSize="13" FontAttributes="Bold" TextColor="#32CD32" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <Label Text="⚠️" FontSize="16" HorizontalOptions="Center" />
-                        <Label Text="Az Stok" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
-                        <Label Text="3" FontSize="13" FontAttributes="Bold" TextColor="#FF8C00" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <Label Text="❌" FontSize="16" HorizontalOptions="Center" />
-                        <Label Text="Tükendi" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
-                        <Label Text="2" FontSize="13" FontAttributes="Bold" TextColor="#DC143C" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <Label Text="💰" FontSize="16" HorizontalOptions="Center" />
-                        <Label Text="Ort. Fiyat" FontSize="10" FontAttributes="Bold" TextColor="#8B4513" HorizontalOptions="Center" />
-                        <Label Text="54 ₺" FontSize="13" FontAttributes="Bold" TextColor="#D4A574" HorizontalOptions="Center" />
-                    </VerticalStackLayout>
-                </HorizontalStackLayout>
-            </StackLayout>
-        </Border>
+                                            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                                <Button Text="🗑️"
+                                                        FontSize="14"
+                                                        TextColor="White"
+                                                        BackgroundColor="#DC143C"
+                                                        CornerRadius="15"
+                                                        WidthRequest="35"
+                                                        HeightRequest="35" Clicked="OnDeleteClicked"/>
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
     </Grid>
 </ContentPage>

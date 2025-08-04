@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.AddWaiter"
+             Title=""
+             BackgroundColor="#F8F9FA">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="25,40">
+
+            <!-- Geri Dön Butonu -->
+            <Button x:Name="GeriDonButton"
+                    Text="← Geri Dön"
+                    BackgroundColor="#6C757D"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="12"
+                    HeightRequest="45"
+                    WidthRequest="120"
+                    HorizontalOptions="Start"
+                    Margin="0,0,0,10" Clicked="OnBackButton"/>
+
+            <!-- Başlık -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="👨‍🍳 Yeni Garson Ekle" 
+                       FontSize="30" 
+                       FontAttributes="Bold"
+                       TextColor="#2C3E50"
+                       HorizontalOptions="Center"/>
+                <BoxView HeightRequest="3" 
+                         BackgroundColor="#3498DB" 
+                         WidthRequest="180"
+                         HorizontalOptions="Center"
+                         CornerRadius="2"/>
+            </VerticalStackLayout>
+
+            <!-- İsim -->
+            <Border BackgroundColor="White" 
+                    Stroke="#E9ECEF"
+                    StrokeThickness="1"
+                    Padding="20,15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#00000015" Offset="2,3" Radius="6" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="👤" FontSize="18"/>
+                        <Label Text="İsim *" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="IsimEntry"
+                           Placeholder="Garsonun adını giriniz..."
+                           BackgroundColor="#F8F9FA"
+                           TextColor="#2C3E50"
+                           PlaceholderColor="#6C757D"
+                           FontSize="16"
+                           HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Soyisim -->
+            <Border BackgroundColor="White" 
+                    Stroke="#E9ECEF"
+                    StrokeThickness="1"
+                    Padding="20,15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#00000015" Offset="2,3" Radius="6" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📝" FontSize="18"/>
+                        <Label Text="Soyisim *" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="SoyisimEntry"
+                           Placeholder="Garsonun soyadını giriniz..."
+                           BackgroundColor="#F8F9FA"
+                           TextColor="#2C3E50"
+                           PlaceholderColor="#6C757D"
+                           FontSize="16"
+                           HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Email -->
+            <Border BackgroundColor="White" 
+                    Stroke="#E9ECEF"
+                    StrokeThickness="1"
+                    Padding="20,15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#00000015" Offset="2,3" Radius="6" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📧" FontSize="18"/>
+                        <Label Text="Email *" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="EmailEntry"
+                           Placeholder="ornek@email.com"
+                           Keyboard="Email"
+                           BackgroundColor="#F8F9FA"
+                           TextColor="#2C3E50"
+                           PlaceholderColor="#6C757D"
+                           FontSize="16"
+                           HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Şifre -->
+            <Border BackgroundColor="White" 
+                    Stroke="#E9ECEF"
+                    StrokeThickness="1"
+                    Padding="20,15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#00000015" Offset="2,3" Radius="6" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="🔒" FontSize="18"/>
+                        <Label Text="Şifre *" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="SifreEntry"
+                           Placeholder="Güvenli bir şifre giriniz..."
+                           IsPassword="True"
+                           BackgroundColor="#F8F9FA"
+                           TextColor="#2C3E50"
+                           PlaceholderColor="#6C757D"
+                           FontSize="16"
+                           HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Telefon Numarası -->
+            <Border BackgroundColor="White" 
+                    Stroke="#E9ECEF"
+                    StrokeThickness="1"
+                    Padding="20,15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#00000015" Offset="2,3" Radius="6" Opacity="0.3"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="📞" FontSize="18"/>
+                        <Label Text="Telefon Numarası *" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="TelefonEntry"
+                           Placeholder="0555 123 45 67"
+                           Keyboard="Telephone"
+                           BackgroundColor="#F8F9FA"
+                           TextColor="#2C3E50"
+                           PlaceholderColor="#6C757D"
+                           FontSize="16"
+                           HeightRequest="50"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Butonlar -->
+            <Grid ColumnDefinitions="*,*" 
+                  ColumnSpacing="15" 
+                  Margin="0,25,0,0">
+
+                <Border Grid.Column="0" 
+                        BackgroundColor="#DC3545"
+                        Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#DC354540" Offset="0,4" Radius="8" Opacity="0.4"/>
+                    </Border.Shadow>
+                    <Button x:Name="IptalButton"
+                            Text="❌ İptal"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            HeightRequest="55"/>
+                </Border>
+
+                <Border Grid.Column="1" 
+                        BackgroundColor="#28A745"
+                        Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="15"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#28A74540" Offset="0,4" Radius="8" Opacity="0.4"/>
+                    </Border.Shadow>
+                    <Button x:Name="KaydetButton"
+                            Text="✅ Garson Ekle"
+                            BackgroundColor="Transparent"
+                            TextColor="White"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            HeightRequest="55" Clicked="OnAddWaiterClicked"/>
+                </Border>
+            </Grid>
+
+            <!-- Bilgi Notu -->
+            <Label Text="⚠️ * İşaretli alanlar zorunludur" 
+                   FontSize="14" 
+        
+                   TextColor="#6C757D"
+                   HorizontalOptions="Center"
+                   Margin="0,15,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

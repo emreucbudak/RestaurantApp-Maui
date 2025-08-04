@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RestaurantApp.Pages.AddProducts"
+             Title=""
+             BackgroundColor="Bisque">
+
+
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20">
+
+            <!-- Geri Dön Butonu ve Başlık -->
+            <Grid ColumnDefinitions="Auto,*" 
+                  ColumnSpacing="15" 
+                  Margin="0,0,0,10">
+                <Button Text="←" 
+                        x:Name="BackButton"
+                        BackgroundColor="#3498DB"
+                        TextColor="White"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        WidthRequest="45"
+                        HeightRequest="45"
+                        Grid.Column="0"
+                        CornerRadius="22"
+                        Shadow="{OnPlatform Default='0,2,8,#1A3498DB'}" Clicked="OnBackClicked"/>
+                <Label Text="Ürün Ekle" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="#2C3E50"
+                       VerticalOptions="Center"
+                       Grid.Column="1"/>
+            </Grid>
+
+            <!-- Modern Başlık Kartı -->
+            <Border BackgroundColor="White" 
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    Shadow="{OnPlatform Default='0,2,8,#1A000000'}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="Auto,*" 
+                      ColumnSpacing="15" 
+                      Padding="25">
+                    <Border BackgroundColor="#FF6B35" 
+                            WidthRequest="50" 
+                            HeightRequest="50" 
+                            Grid.Column="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="25"/>
+                        </Border.StrokeShape>
+                        <Label Text="🍽️" 
+                               FontSize="22" 
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                        <Label Text="Yeni Ürün Ekle" 
+                               FontSize="24" 
+                               FontAttributes="Bold" 
+                               TextColor="#2C3E50"/>
+                        <Label Text="Menünüze yeni lezzet katın" 
+                               FontSize="14" 
+                               TextColor="#7F8C8D"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Ürün Bilgileri -->
+            <Border BackgroundColor="White" 
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    Shadow="{OnPlatform Default='0,2,8,#1A000000'}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="20" Padding="25">
+                    <Label Text="📝 Ürün Bilgileri" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2C3E50"/>
+
+                    <!-- Ürün Adı -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Ürün Adı" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#34495E"/>
+                        <Border BackgroundColor="#F8F9FA" 
+                                Stroke="#E9ECEF"
+                                StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="ProductNameEntry" 
+                                   Placeholder="Örn: Adana Kebap"
+                                   BackgroundColor="Transparent"
+                                   TextColor="#2C3E50"
+                                   PlaceholderColor="#95A5A6"
+                                   FontSize="14"
+                                   Margin="5,0"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Kategori -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Kategori" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#34495E"/>
+                        <Border BackgroundColor="#F8F9FA" 
+                                Stroke="#E9ECEF"
+                                StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Picker x:Name="CategoryPicker" 
+                                    Title="Kategori seçiniz"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#2C3E50"
+                                    TitleColor="#95A5A6"
+                                    FontSize="14"
+                                    Margin="5,0">
+                                <Picker.Items>
+                                    <x:String>Kebaplar</x:String>
+                                    <x:String>Ev Yemekleri</x:String>
+                                    <x:String>Çorbalar</x:String>
+                                    <x:String>Dönerler</x:String>
+                                    <x:String>Ara Sıcaklar</x:String>
+                                    <x:String>Sıcak İçecekler</x:String>
+                                    <x:String>Soğuk İçecekler</x:String>
+                                    <x:String>Pideler</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Fiyat -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Fiyat" 
+                               FontSize="14" 
+                               FontAttributes="Bold"
+                               TextColor="#34495E"/>
+                        <Border BackgroundColor="#F8F9FA" 
+                                Stroke="#E9ECEF"
+                                StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12"/>
+                            </Border.StrokeShape>
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                <Label Text="₺" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold"
+                                       TextColor="#27AE60"
+                                       VerticalOptions="Center"
+                                       Margin="15,0,0,0"
+                                       Grid.Column="0"/>
+                                <Entry x:Name="PriceEntry" 
+                                       Placeholder="0.00"
+                                       Keyboard="Numeric"
+                                       BackgroundColor="Transparent"
+                                       TextColor="#2C3E50"
+                                       PlaceholderColor="#95A5A6"
+                                       FontSize="14"
+                                       Margin="0,0,5,0"
+                                       Grid.Column="1"/>
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Ürün Açıklaması -->
+            <Border BackgroundColor="White" 
+                    Stroke="Transparent"
+                    StrokeThickness="0"
+                    Shadow="{OnPlatform Default='0,2,8,#1A000000'}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="15" Padding="25">
+                    <Label Text="📄 Ürün Açıklaması" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#2C3E50"/>
+
+                    <Border BackgroundColor="#F8F9FA" 
+                            Stroke="#E9ECEF"
+                            StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Editor x:Name="DescriptionEditor" 
+                                Placeholder="Ürün hakkında detaylı açıklama yazınız..."
+                                HeightRequest="120"
+                                BackgroundColor="Transparent"
+                                TextColor="#2C3E50"
+                                PlaceholderColor="#95A5A6"
+                                FontSize="14"
+                                Margin="10"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Modern Butonlar -->
+            <VerticalStackLayout Spacing="15" Margin="0,10,0,30">
+                <Button Text="✅ Ürünü Kaydet" 
+                        x:Name="SaveProductButton"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="55"
+                        Shadow="{OnPlatform Default='0,4,15,#1A27AE60'}">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="CornerRadius" Value="15"/>
+                        </Style>
+                    </Button.Style>
+                </Button>
+
+                <Button Text="❌ İptal" 
+                        x:Name="CancelButton"
+                        BackgroundColor="#E74C3C"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        HeightRequest="50"
+                        Shadow="{OnPlatform Default='0,2,10,#1AE74C3C'}">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="CornerRadius" Value="15"/>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

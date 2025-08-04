@@ -96,7 +96,7 @@
                                FontSize="16"
                                HeightRequest="60"
                                TextColor="#8B4513"
-                               PlaceholderColor="#A0522D" />
+                               PlaceholderColor="#A0522D" x:Name="Email" />
                     </Border>
 
                     <!-- Password Entry -->
@@ -120,7 +120,7 @@
                                FontSize="16"
                                HeightRequest="60"
                                TextColor="#8B4513"
-                               PlaceholderColor="#A0522D" />
+                               PlaceholderColor="#A0522D" x:Name="Password"/>
                     </Border>
 
                     <!-- Login Button -->

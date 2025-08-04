@@ -69,6 +69,15 @@
     <ShellContent
         ContentTemplate="{DataTemplate pages:BossMenu}"
         Route="BossMenu" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:AddDesk}"
+        Route="AddDesk" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:AddWaiter}"
+        Route="AddWaiter" />
+    <ShellContent
+        ContentTemplate="{DataTemplate pages:AddProducts}"
+        Route="AddProducts" />
 
 
 
