@@ -217,36 +217,6 @@
                         </Button>
                     </Border>
 
-                    <!-- Permission Management Button -->
-                    <Border BackgroundColor="Transparent"
-                            StrokeThickness="0"
-                            Padding="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <Button Text="🔐 İzin Yönetimi"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="White"
-                                HorizontalOptions="Fill"
-                                CornerRadius="15"
-                                HeightRequest="55"
-                                >
-                            <Button.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#B8860B" Offset="0.0" />
-                                    <GradientStop Color="#DAA520" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Button.Background>
-                            <Button.Shadow>
-                                <Shadow Brush="#B8860B"
-                                        Opacity="0.3"
-                                        Radius="8"
-                                        Offset="0,3" />
-                            </Button.Shadow>
-                        </Button>
-                    </Border>
-
                     <!-- Decorative separator -->
                     <BoxView HeightRequest="2"
                              BackgroundColor="#CD853F"

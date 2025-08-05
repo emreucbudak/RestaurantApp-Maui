@@ -46,9 +46,7 @@
         ContentTemplate="{DataTemplate pages:UnConfirmedOrders}"
         Route="UnConfirmedOrders" />
 
-    <ShellContent
-        ContentTemplate="{DataTemplate pages:CreateOrder}"
-        Route="CreateOrder" />
+
 
     <ShellContent
         ContentTemplate="{DataTemplate pages:BossDesks}"
@@ -78,6 +76,7 @@
     <ShellContent
         ContentTemplate="{DataTemplate pages:AddProducts}"
         Route="AddProducts" />
+
 
 
 

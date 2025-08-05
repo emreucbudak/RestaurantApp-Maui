@@ -13,10 +13,8 @@ public partial class BossPanel : ContentPage, IQueryAttributable
     private string _email;
 
 
-    private async void OnUnConfirmedOrdersButtons(object sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync("///UnConfirmedOrders");
-    }
+
+
 
 
 
@@ -130,5 +128,15 @@ public partial class BossPanel : ContentPage, IQueryAttributable
         }
 
         await Shell.Current.GoToAsync($"///Orders?restaurantId={_restaurantId}&token={Uri.EscapeDataString(_token)}");
+    }
+    private async void OnUnConfirmedOrdersButtons(object sender, EventArgs e)
+    {
+        if (string.IsNullOrEmpty(_token))
+        {
+            await DisplayAlert("Hata", "Token bilgisi bulunamadý!", "Tamam");
+            return;
+        }
+
+        await Shell.Current.GoToAsync($"///UnConfirmedOrders?restaurantId={_restaurantId}&token={Uri.EscapeDataString(_token)}");
     }
 }

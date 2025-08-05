@@ -1,7 +1,7 @@
 using RestaurantApp.Models;
 using System.Text.Json.Serialization;
 
-public class OrderViewModelForPage
+public class OrderItems
 {
     [JsonPropertyName("id")]
     public int Id { get; set; }

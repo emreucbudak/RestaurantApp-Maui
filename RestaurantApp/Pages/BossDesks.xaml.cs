@@ -59,7 +59,7 @@ public partial class BossDesks : ContentPage, IQueryAttributable
 
             // Sipariþleri çek
             string ordersUrl = $"https://localhost:7000/api/orders?restaurantId={restaurantId}";
-            var orders = await http.GetFromJsonAsync<List<OrderViewModelForPage>>(ordersUrl);
+            var orders = await http.GetFromJsonAsync<List<OrderItems>>(ordersUrl);
 
             if (desks != null && desks.Any())
             {

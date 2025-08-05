@@ -71,14 +71,14 @@
                            HorizontalOptions="Center"
                            Margin="0,5,0,15" />
 
-                    <!-- Tables Button -->
+                    <!-- Add Order Button -->
                     <Border BackgroundColor="Transparent"
                             StrokeThickness="0"
                             Padding="0">
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="15" />
                         </Border.StrokeShape>
-                        <Button Text="🪑 Masalar"
+                        <Button Text="➕ Sipariş Ekle"
                                 FontSize="16"
                                 FontAttributes="Bold"
                                 TextColor="White"
@@ -87,12 +87,12 @@
                                 HeightRequest="55" Clicked="OnDesksClicked">
                             <Button.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#26C6DA" Offset="0.0" />
-                                    <GradientStop Color="#00ACC1" Offset="1.0" />
+                                    <GradientStop Color="#66BB6A" Offset="0.0" />
+                                    <GradientStop Color="#4CAF50" Offset="1.0" />
                                 </LinearGradientBrush>
                             </Button.Background>
                             <Button.Shadow>
-                                <Shadow Brush="#00838F"
+                                <Shadow Brush="#2E7D32"
                                         Opacity="0.3"
                                         Radius="8"
                                         Offset="0,3" />
@@ -100,35 +100,7 @@
                         </Button>
                     </Border>
 
-                    <!-- Menu Button -->
-                    <Border BackgroundColor="Transparent"
-                            StrokeThickness="0"
-                            Padding="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <Button Text="🍽️ Menü"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="White"
-                                HorizontalOptions="Fill"
-                                CornerRadius="15"
-                                HeightRequest="55"
-                                Clicked="OnButtonClickedForMenu">
-                            <Button.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#FFB74D" Offset="0.0" />
-                                    <GradientStop Color="#FF9800" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Button.Background>
-                            <Button.Shadow>
-                                <Shadow Brush="#F57C00"
-                                        Opacity="0.3"
-                                        Radius="8"
-                                        Offset="0,3" />
-                            </Button.Shadow>
-                        </Button>
-                    </Border>
+
 
                     <!-- Orders Button -->
                     <Border BackgroundColor="Transparent"
@@ -159,92 +131,7 @@
                         </Button>
                     </Border>
 
-                    <!-- Pending Orders Button -->
-                    <Border BackgroundColor="Transparent"
-                            StrokeThickness="0"
-                            Padding="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <Button Text="⏳ Onaylanmamış Siparişler"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="White"
-                                HorizontalOptions="Fill"
-                                CornerRadius="15"
-                                HeightRequest="55" Clicked="OnUnConfirmedOrdersButtons">
-                            <Button.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#AB47BC" Offset="0.0" />
-                                    <GradientStop Color="#8E24AA" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Button.Background>
-                            <Button.Shadow>
-                                <Shadow Brush="#6A1B9A"
-                                        Opacity="0.3"
-                                        Radius="8"
-                                        Offset="0,3" />
-                            </Button.Shadow>
-                        </Button>
-                    </Border>
 
-                    <!-- Create Order Button -->
-                    <Border BackgroundColor="Transparent"
-                            StrokeThickness="0"
-                            Padding="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <Button Text="➕ Sipariş Oluştur"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="White"
-                                HorizontalOptions="Fill"
-                                CornerRadius="15"
-                                HeightRequest="55" Clicked="OnCreateOrderButton">
-                            <Button.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#66BB6A" Offset="0.0" />
-                                    <GradientStop Color="#4CAF50" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Button.Background>
-                            <Button.Shadow>
-                                <Shadow Brush="#2E7D32"
-                                        Opacity="0.3"
-                                        Radius="8"
-                                        Offset="0,3" />
-                            </Button.Shadow>
-                        </Button>
-                    </Border>
-
-                    <!-- Request Permission Button -->
-                    <Border BackgroundColor="Transparent"
-                            StrokeThickness="0"
-                            Padding="0">
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="15" />
-                        </Border.StrokeShape>
-                        <Button Text="🙋‍♂️ İzin Al"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="White"
-                                HorizontalOptions="Fill"
-                                CornerRadius="15"
-                                HeightRequest="55">
-                            <Button.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Color="#42A5F5" Offset="0.0" />
-                                    <GradientStop Color="#1E88E5" Offset="1.0" />
-                                </LinearGradientBrush>
-                            </Button.Background>
-                            <Button.Shadow>
-                                <Shadow Brush="#1565C0"
-                                        Opacity="0.3"
-                                        Radius="8"
-                                        Offset="0,3" />
-                            </Button.Shadow>
-                        </Button>
-                    </Border>
 
                     <!-- Take a Break Button -->
                     <Border BackgroundColor="Transparent"
@@ -253,13 +140,13 @@
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="15" />
                         </Border.StrokeShape>
-                        <Button Text="☕ Molaya Çık"
+                        <Button Text="☕ Molaya Çık/Moladan Çık"
                                 FontSize="16"
                                 FontAttributes="Bold"
                                 TextColor="White"
                                 HorizontalOptions="Fill"
                                 CornerRadius="15"
-                                HeightRequest="55">
+                                HeightRequest="55" Clicked="OnBreakActived">
                             <Button.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#FF7043" Offset="0.0" />

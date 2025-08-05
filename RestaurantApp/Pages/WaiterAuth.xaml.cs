@@ -36,6 +36,7 @@ public partial class WaiterAuth : ContentPage
                                $"&refreshToken={Uri.EscapeDataString(loginResponse.RefreshToken)}" +
                                $"&expiration={Uri.EscapeDataString(expirationString)}" +
                                $"&restaurantId={loginResponse.RestaurantId}" +
+                               $"&userId={loginResponse.UserId}" + // burayý ekle
                                $"&email={Uri.EscapeDataString(loginData.Email)}";  // Email eklendi
 
                 await Shell.Current.GoToAsync(route);
