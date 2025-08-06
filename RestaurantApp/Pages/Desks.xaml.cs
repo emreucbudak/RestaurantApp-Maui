@@ -350,7 +350,7 @@ public partial class Desks : ContentPage, IQueryAttributable
             IsCanceled = false,
             IsHidden = false,
             DeskId = deskId,
-            OrderItems = orderItems
+            Items = orderItems
         };
 
         string orderUrl = "https://localhost:7000/api/orders";
@@ -413,7 +413,7 @@ public class OrderCreateRequest
     public bool IsCanceled { get; set; }
     public bool IsHidden { get; set; }
     public int DeskId { get; set; }
-    public List<OrderItemCreateRequest> OrderItems { get; set; }
+    public List<OrderItemCreateRequest> Items { get; set; }
 }
 
 public class OrderItemCreateRequest
